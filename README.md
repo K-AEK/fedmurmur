@@ -53,6 +53,7 @@ python examples/quickstart.py
 def measure(agent, threshold):
     return {"over": float((agent.data > threshold).sum()), "total": float(len(agent.data))}
 
+
 counts = federation.cohort(region="north").map(measure, 120.0)
 totals = counts.sum()  # a secure sum: {"over": ..., "total": ...}
 ```

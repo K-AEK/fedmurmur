@@ -100,10 +100,10 @@ When you need several totals, release them in one sum, as above. It is faster, a
 tags = {name: {"region": "north" if i < 5 else "south"} for i, name in enumerate(data)}
 federation = Federation(data, tags=tags, seed=0)
 
-federation.cohort()                # everyone
+federation.cohort()  # everyone
 federation.cohort(region="north")  # one region
-federation.sample(6)               # 6 random agents
-federation.sample(rate=0.5)        # each agent with probability one half
+federation.sample(6)  # 6 random agents
+federation.sample(rate=0.5)  # each agent with probability one half
 
 for region, group in federation.cohort().groups("region").items():
     print(region, group.map(lambda agent: float(len(agent.data[1]))).sum())
@@ -168,8 +168,7 @@ class HalfStep:
 
     def combine(self, updates):
         return [
-            {key: 0.5 * value for key, value in layer.items()}
-            for layer in updates["delta"].mean()
+            {key: 0.5 * value for key, value in layer.items()} for layer in updates["delta"].mean()
         ]
 
 
