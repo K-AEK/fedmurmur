@@ -21,6 +21,10 @@ PolicyViolation: car-00 only takes part in sums
 
 It runs in plain Python, with NumPy and `cryptography` as the only dependencies.
 
+![Training with secure sums, then an agent refusing to reveal its update](docs/images/quickstart.png)
+
+**Documentation:** [User guide](docs/guide.md) · [Tests and screenshots](docs/testing.md) · [Security model](docs/security.md)
+
 ## Install
 
 You need Python 3.12 or later.
@@ -80,7 +84,7 @@ Privacy and robustness pull in opposite directions: the more agents hide, the ha
 
 DASA (Data-based Adaptive Selective Aggregation) comes from the 2025 engineering thesis I co-authored on federated learning for autonomous driving. You can watch it work in my [visual simulator](https://github.com/K-AEK/federated-learning-simulator).
 
-**Private training.** 300 vehicles reach 93.6% accuracy in 39 rounds, then the budget of ε = 8 (δ = 10⁻³) stops training (`examples/private_training.py`). Results vary a little from run to run, because the noise is never seeded.
+**Private training.** 300 vehicles reach about 94% accuracy in 39 rounds, then the budget of ε = 8 (δ = 10⁻³) stops training (`examples/private_training.py`). Results vary a little from run to run, because the noise is never seeded.
 
 **No server.** Ten vehicles that each see 2 of 6 road surfaces reach 32.8% accuracy alone and 69.5% with gossip (`examples/swarm.py`).
 
@@ -93,6 +97,12 @@ DASA (Data-based Adaptive Selective Aggregation) comes from the 2025 engineering
 | 100 | 100,000 | 5.4 s | 0.9 MB |
 
 The work grows with the square of the group size or faster, so sample a few dozen agents per round rather than thousands.
+
+## Tests
+
+45 tests pass, and many of them play the attacker: forged and replayed messages, a lying coordinator, corrupted shares, and sums built to expose one agent. [See what each attack does](docs/testing.md).
+
+![Secure aggregation tests passing](docs/images/secagg.png)
 
 ## Security
 
@@ -113,7 +123,7 @@ src/fedmurmur/
   tree.py         Nested values, and a serializer that never runs code
 ```
 
-Run the checks with `pytest`, `ruff check .` and `mypy`. The tests include attacks: forged and replayed messages, a lying coordinator, corrupted shares, and sums built to expose one agent.
+Run the checks with `pytest`, `ruff check .` and `mypy`.
 
 ## License
 
