@@ -126,6 +126,3 @@ src/fedmurmur/
 
 Run the checks with `pytest`, `ruff check .` and `mypy`.
 
-## License
-
-MIT
